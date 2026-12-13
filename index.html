@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EchoMind" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAFO0lEQVR4nO3dvXEUdwDG4ZXHOSEzLoGEFkgYUjqgBGpxCe6AlCGhBZpQGziwd+ZGc5L29v997/PESLeG97e7d6ezHt68ffd7g1B/jD4AGEkARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARPtz9AHU9OH9j9GHEOPnr4+jD6GKh1U/D2Ds81kxiqUCMPp1rBLDEgEY/rpmD2HqAAz/fswawpQBGP79mi2EqQIw/ByzhDDN+wDGn2WWf+/hV4BZ/iIYZ+TVYOgVwPjZtrE7GBaA8XNp1B6GBGD8XDNiF90DMH5e0nsfXQMwfo7ouZNuARg/t+i1ly4BGD9n9NhN8wCMnxKt99M0AOOnhpY7muZHIWCEZgE4+1NTqz01CcD4aaHFrtwCEa16AM7+tFR7X64ARKsagLM/PdTcmSsA0aoF4OxPT7X25gpAtCoBOPszQo3duQIQTQBEKw7A7Q8jle7PFYBoAiCaAIgmAKIVBeAJMDMo2aErANEEQDQBEE0ARLurX5S9gm/f/3r1z3z+9NjhSNg2AXRzZPhP/6wQ2hNAY7cM/7mvFUI7AmikZPjPfS8h1OdJcAM1x9/j+yYTQGWtRyqCugRQUa9xiqAeAVTSe5QiqEMARBNABaPOxq4C5QRANAEUGn0WHv34qxMA0QRQYJaz7yzHsSIBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQLf73BP/9z8v/Z+WvX9b/3bwJ/41nuQIUmOUXV89yHCsSANEEUGj02Xf0469OAEQTwCteewK5bePOwkce98jxJ4sPIPkVkG3z3x8fQC29rwLu/esQwAFHbyN6jfLo47j9eZ0AKmsdgTN/XQLY6t8Htxpp7e+bfv+/bQI47Nbbic+fHqsN9sz3cvtzjAD+d+RseGZUJSGc/dojx+ns/5/4H4brZR/yt+/zvq+Q6OHN23e/z37xh/c/ah7LFFY/e65+/Gf9/PXx1Ne5BTph1vvrWY9rZgJ44ujZcbaxHT2eezz7lxDAFatFYPzneRJcaB/fiHHNEuDKXAGeceuge4/x1sdz9r/Oq0CvODPslmOb7XhmcfZVIAEcUHJ2rzG+0Y+/AgE0VuMW55Yx9n681Qmgg5WedCaNf9vOB+BVoBvso5o5hLThl/Iq0AmzjmzW45qZK8BJM10NDP88ARQaGYLhlxNAJT1DMPx6BFDZ5ThrxmD0bQigoaejvSUIg+/Dq0Adff3yeGjYxt+PAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoRZ8J3raszwXP8OGXo5J+nujs54G3zRWAcAIgmgCIJgCiFQdQ8gQESpXuzxWAaAIgWvH7ALuk9wOYQ43bb1cAolULwJNheqq1N1cAolUNwFWAHmruzBWAaNUDcBWgpdr7cgUgWpMAXAVoocWuml0BREBNrfbkFohoTQNwFaCGljtqfgUQASVa76fLLZAIOKPHbro9BxABt+i1l65PgkXAET130v1VIBHwkt77GPIyqAi4ZsQuhr0PIAIujdrD0DfCRMC2jd1Btc8El/KZ4jwznACn+VGIGf4y6GeWf+9prgCXXA3u1yzD300ZwE4I92O24e+mDmAnhHXNOvzdEgHshLCO2Ye/WyqAS2KYzyqjv7RsANeIop8Vx37NXQUAt5rmfQAYQQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQ7V/sb4d8ABPE2wAAAABJRU5ErkJggg==" />
+  <title>EchoMind — Self-Learning Voice AI</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    button, input, select { touch-action: manipulation; }
+    .safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    .mic-pulse::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #818cf8;
+      animation: pulse-ring 1.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-[100dvh] flex flex-col">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-slate-900/80 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base font-semibold tracking-tight text-white truncate">EchoMind AI</h1>
+          <p id="statusSubtitle" class="text-xs text-slate-400 truncate">Self-learning voice assistant</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-around sm:justify-start gap-1 bg-slate-800/70 p-1 rounded-xl border border-slate-700/60" aria-label="Main views">
+        <button data-tab="chat" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition bg-indigo-600 text-white">Assistant</button>
+        <button data-tab="commands" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-300 hover:text-white">Voice Commands</button>
+        <button data-tab="memory" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-300 hover:text-white">Memory</button>
+      </nav>
+
+      <!-- Install & Voice Output Controls -->
+      <div class="order-2 sm:order-3 flex items-center gap-1.5 shrink-0">
+        <button id="installAppBtn" type="button" title="Install on phone" class="flex items-center gap-1.5 px-2.5 py-1.5 min-h-[38px] rounded-lg text-xs font-medium border border-indigo-500/40 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-200 transition">
+          <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span>Install</span>
+        </button>
+        <button id="toggleTtsBtn" type="button" title="Toggle spoken responses" class="order-2 sm:order-3 flex items-center gap-1.5 px-2.5 py-1.5 min-h-[38px] rounded-lg text-xs font-medium border border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-slate-200 transition shrink-0">
+        <span id="ttsIconOn" class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+          <span class="hidden sm:inline">Voice On</span>
+        </span>
+        <span id="ttsIconOff" class="hidden flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+          <span class="hidden sm:inline text-slate-400">Muted</span>
+        </span>
+      </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-4 flex flex-col min-h-0">
+
+    <!-- VIEW 1: ASSISTANT CHAT -->
+    <section id="view-chat" class="flex-1 flex flex-col min-h-0 gap-3">
+      <!-- Quick Voice Command Chips -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
+        <span class="text-xs text-slate-400 shrink-0">Try saying:</span>
+        <div id="quickChips" class="flex items-center gap-1.5"></div>
+      </div>
+
+      <!-- Chat Transcript -->
+      <div id="chatFeed" class="flex-1 overflow-y-auto scrollbar-thin space-y-3 pr-1 min-h-[220px] bg-slate-900/40 border border-slate-800/80 rounded-2xl p-3 sm:p-4"></div>
+
+      <!-- Live Voice Transcript Banner -->
+      <div id="listeningBanner" class="hidden items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-indigo-950/70 border border-indigo-500/40 text-indigo-200 text-sm">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-indigo-400 animate-ping shrink-0"></span>
+          <span id="interimText" class="truncate">Listening for voice command...</span>
+        </div>
+        <button id="stopListenBtn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white shrink-0">Stop</button>
+      </div>
+
+      <!-- Input Bar -->
+      <form id="chatForm" class="safe-bottom flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-2xl p-2 shadow-lg">
+        <button id="micBtn" type="button" title="Speak a command" class="relative w-11 h-11 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center transition shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+          </svg>
+        </button>
+        <input id="chatInput" type="text" autocomplete="off" placeholder="Say or type a command..." class="flex-1 min-w-0 bg-transparent text-base sm:text-sm text-white placeholder-slate-400 focus:outline-none px-2 py-2" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium text-white transition shrink-0">Send</button>
+      </form>
+
+      <div id="speechSupportNotice" class="hidden text-xs text-amber-300/90 bg-amber-950/40 border border-amber-500/30 rounded-xl px-3 py-2">
+        Live microphone recognition isn't available in this browser view—you can still type commands or click any quick chip above, and spoken replies will play if audio is enabled.
+      </div>
+    </section>
+
+    <!-- VIEW 2: CUSTOM VOICE COMMANDS -->
+    <section id="view-commands" class="hidden flex-1 flex-col gap-4">
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 sm:p-5">
+        <h2 class="text-base font-semibold text-white">Create Custom Voice Command</h2>
+        <p class="text-xs text-slate-400 mt-0.5">Define a spoken trigger phrase and choose what EchoMind says or does when you say it.</p>
+
+        <form id="commandForm" class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-4">
+            <label for="cmdTrigger" class="block text-xs font-medium text-slate-300 mb-1">Voice Trigger Phrase</label>
+            <input id="cmdTrigger" type="text" required placeholder='e.g. "status report"' class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div class="sm:col-span-3">
+            <label for="cmdAction" class="block text-xs font-medium text-slate-300 mb-1">Action Type</label>
+            <select id="cmdAction" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-base sm:text-sm text-white focus:outline-none focus:border-indigo-500">
+              <option value="reply">Speak Custom Reply</option>
+              <option value="show_stats">Read Learning Stats</option>
+              <option value="clear_chat">Clear Chat</option>
+              <option value="toggle_speech">Toggle Voice Output</option>
+              <option value="list_commands">List Voice Commands</option>
+            </select>
+          </div>
+          <div class="sm:col-span-5" id="cmdReplyWrap">
+            <label for="cmdReply" class="block text-xs font-medium text-slate-300 mb-1">Spoken / Text Response</label>
+            <input id="cmdReply" type="text" placeholder='e.g. "All systems nominal and ready."' class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div class="sm:col-span-12 flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-medium text-white transition">Add Voice Command</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 sm:p-5 flex-1">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold text-white">Active Voice Commands</h3>
+          <span id="cmdCountBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">0 commands</span>
+        </div>
+        <div id="commandsList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: MEMORY & SELF-LEARNING -->
+    <section id="view-memory" class="hidden flex-1 flex-col gap-4">
+      <!-- KPI Row -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3.5">
+          <p class="text-xs text-slate-400">Learned Entries</p>
+          <p id="statEntries" class="text-xl font-semibold text-white mt-1">0</p>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3.5">
+          <p class="text-xs text-slate-400">Voice Commands</p>
+          <p id="statCommands" class="text-xl font-semibold text-indigo-400 mt-1">0</p>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3.5">
+          <p class="text-xs text-slate-400">Total Uses</p>
+          <p id="statUses" class="text-xl font-semibold text-emerald-400 mt-1">0</p>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3.5">
+          <p class="text-xs text-slate-400">Avg. Score</p>
+          <p id="statScore" class="text-xl font-semibold text-amber-400 mt-1">1.00</p>
+        </div>
+      </div>
+
+      <!-- Controls & Threshold -->
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <label for="thresholdSlider" class="text-xs font-medium text-slate-300">Confidence Threshold: <span id="thresholdVal" class="text-indigo-400 font-semibold">45%</span></label>
+          <input id="thresholdSlider" type="range" min="20" max="80" value="45" class="w-28 accent-indigo-500" />
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="exportBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Export JSON</button>
+          <label class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition cursor-pointer">
+            Import JSON
+            <input id="importInput" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="resetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-xs font-medium text-rose-200 border border-rose-500/30 transition">Reset Memory</button>
+        </div>
+      </div>
+
+      <!-- Memory List -->
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 flex-1">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <h3 class="text-sm font-semibold text-white">Knowledge Base</h3>
+          <input id="memorySearch" type="text" placeholder="Filter learned knowledge..." class="w-48 sm:w-64 rounded-xl bg-slate-950 border border-slate-700 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div id="memoryList" class="space-y-2.5 max-h-[45vh] overflow-y-auto scrollbar-thin pr-1"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- In-Page Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl">
+      <h3 id="modalTitle" class="text-base font-semibold text-white">Reset Memory?</h3>
+      <p id="modalDesc" class="text-xs text-slate-300 mt-1.5">This will clear all learned facts and custom voice commands and restore the defaults.</p>
+      <div class="mt-4 flex justify-end gap-2">
+        <button id="modalCancel" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200">Cancel</button>
+        <button id="modalConfirm" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-medium text-white">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install on Phone Modal -->
+  <div id="installModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base font-semibold text-white">Install EchoMind on Your Phone</h3>
+        <button id="closeInstallModal" type="button" class="text-slate-400 hover:text-white text-sm px-2 py-1 rounded-lg">✕</button>
+      </div>
+      <p class="text-xs text-slate-300 mt-1.5">Host the PWA folder over HTTPS (e.g. GitHub Pages, Netlify, or Vercel) or open it in your mobile browser to install as a standalone app:</p>
+      <div id="nativeInstallWrap" class="hidden mt-3">
+        <button id="nativeInstallBtn" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-medium text-white transition">Install App Now</button>
+      </div>
+      <div class="mt-3 space-y-2.5 text-xs text-slate-300">
+        <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+          <p class="font-semibold text-white">iPhone / iPad (Safari)</p>
+          <p class="mt-0.5 text-slate-400">Tap the <strong>Share</strong> button at the bottom of Safari, then tap <strong>Add to Home Screen</strong>.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+          <p class="font-semibold text-white">Android (Chrome)</p>
+          <p class="mt-0.5 text-slate-400">Tap the <strong>⋮ Menu</strong> in Chrome, then tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-medium text-white shadow-xl"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "echomind_voice_ai_v1";
+      const STOPWORDS = new Set([
+        "a", "an", "and", "are", "as", "at", "be", "by", "can", "could",
+        "did", "do", "does", "for", "from", "has", "he", "how", "i", "in",
+        "is", "it", "its", "me", "my", "of", "on", "should", "that", "the",
+        "to", "was", "were", "what", "when", "where", "which", "who", "why",
+        "will", "with", "would", "you", "your"
+      ]);
+
+      const DEFAULT_STATE = {
+        nextId: 4,
+        nextCmdId: 5,
+        threshold: 0.45,
+        ttsEnabled: true,
+        entries: [
+          {
+            id: 1,
+            patterns: ["hello", "hi", "hey", "good morning", "good evening"],
+            response: "Hello! I'm EchoMind, your self-learning voice AI. Ask me anything or say a custom voice command.",
+            score: 1.0,
+            uses: 0,
+            pos: 0,
+            neg: 0
+          },
+          {
+            id: 2,
+            patterns: ["who are you", "what are you", "what can you do"],
+            response: "I'm a self-learning AI that listens to custom voice commands, learns new answers when you teach me, and improves from your feedback.",
+            score: 1.0,
+            uses: 0,
+            pos: 0,
+            neg: 0
+          },
+          {
+            id: 3,
+            patterns: ["how do you learn", "how does self learning work"],
+            response: "I match your speech using TF-IDF and n-gram similarity, adjust my confidence from your thumbs-up or thumbs-down feedback, and save everything locally.",
+            score: 1.0,
+            uses: 0,
+            pos: 0,
+            neg: 0
+          }
+        ],
+        commands: [
+          { id: 1, trigger: "status report", action: "show_stats", reply: "", enabled: true },
+          { id: 2, trigger: "list commands", action: "list_commands", reply: "", enabled: true },
+          { id: 3, trigger: "clear chat", action: "clear_chat", reply: "", enabled: true },
+          { id: 4, trigger: "focus mode", action: "reply", reply: "Focus mode activated. Minimizing distractions—you've got this!", enabled: true }
+        ]
+      };
+
+      let state = loadState();
+      let idf = {};
+      let chatMessages = [];
+      let recognition = null;
+      let isListening = false;
+
+      // ---------- Persistence ----------
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              ...DEFAULT_STATE,
+              ...parsed,
+              entries: Array.isArray(parsed.entries) ? parsed.entries : DEFAULT_STATE.entries,
+              commands: Array.isArray(parsed.commands) ? parsed.commands : DEFAULT_STATE.commands
+            };
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      // ---------- NLP / Self-Learning Engine ----------
+      function tokenize(text) {
+        const words = (text.toLowerCase().match(/[a-z0-9]+/g) || []);
+        const filtered = words.filter(w => !STOPWORDS.has(w));
+        return filtered.length ? filtered : words;
+      }
+
+      function charNgrams(text, n = 3) {
+        const cleaned = text.toLowerCase().trim().replace(/\s+/g, " ");
+        if (!cleaned) return [];
+        if (cleaned.length < n) return [cleaned];
+        const grams = [];
+        for (let i = 0; i <= cleaned.length - n; i++) {
+          grams.push(cleaned.slice(i, i + n));
+        }
+        return grams;
+      }
+
+      function rebuildIdf() {
+        const df = {};
+        let totalDocs = 0;
+        for (const entry of state.entries) {
+          for (const pat of entry.patterns) {
+            totalDocs++;
+            const uniq = new Set(tokenize(pat));
+            for (const tok of uniq) df[tok] = (df[tok] || 0) + 1;
+          }
+        }
+        idf = {};
+        for (const [tok, count] of Object.entries(df)) {
+          idf[tok] = Math.log((1 + totalDocs) / (1 + count)) + 1.0;
+        }
+      }
+
+      function tfidfVector(text) {
+        const tokens = tokenize(text);
+        if (!tokens.length) return {};
+        const counts = {};
+        for (const t of tokens) counts[t] = (counts[t] || 0) + 1;
+        const vec = {};
+        for (const [t, c] of Object.entries(counts)) {
+          vec[t] = (c / tokens.length) * (idf[t] || 1.5);
+        }
+        return vec;
+      }
+
+      function cosine(v1, v2) {
+        const k1 = Object.keys(v1);
+        const k2 = Object.keys(v2);
+        if (!k1.length || !k2.length) return 0;
+        let dot = 0;
+        for (const k of k1) {
+          if (v2[k]) dot += v1[k] * v2[k];
+        }
+        if (dot === 0) return 0;
+        let n1 = 0, n2 = 0;
+        for (const k of k1) n1 += v1[k] * v1[k];
+        for (const k of k2) n2 += v2[k] * v2[k];
+        return (n1 && n2) ? dot / (Math.sqrt(n1) * Math.sqrt(n2)) : 0;
+      }
+
+      function similarity(a, b) {
+        const wordSim = cosine(tfidfVector(a), tfidfVector(b));
+        const g1 = {};
+        for (const g of charNgrams(a)) g1[g] = (g1[g] || 0) + 1;
+        const g2 = {};
+        for (const g of charNgrams(b)) g2[g] = (g2[g] || 0) + 1;
+        const gramSim = cosine(g1, g2);
+        return 0.80 * wordSim + 0.20 * gramSim;
+      }
+
+      function matchCustomCommand(query) {
+        const q = query.toLowerCase().trim().replace(/[.!?]+$/, "");
+        for (const cmd of state.commands) {
+          if (!cmd.enabled) continue;
+          const trig = cmd.trigger.toLowerCase().trim();
+          if (!trig) continue;
+          if (q === trig || q.includes(trig) || similarity(q, trig) >= 0.82) {
+            return cmd;
+          }
+        }
+        return null;
+      }
+
+      function askKnowledge(query) {
+        let bestEntry = null;
+        let bestConf = 0;
+        for (const entry of state.entries) {
+          let maxSim = 0;
+          for (const pat of entry.patterns) {
+            const s = similarity(query, pat);
+            if (s > maxSim) maxSim = s;
+          }
+          const conf = maxSim * (0.75 + 0.25 * Math.min(entry.score, 2.0));
+          if (conf > bestConf) {
+            bestConf = conf;
+            bestEntry = entry;
+          }
+        }
+        if (bestEntry && bestConf >= state.threshold) {
+          bestEntry.uses++;
+          saveState();
+          return { entry: bestEntry, confidence: Math.min(bestConf, 1.0) };
+        }
+        return { entry: null, confidence: Math.min(bestConf, 1.0) };
+      }
+
+      function learnPair(pattern, response) {
+        const cleanPat = pattern.trim();
+        const cleanRes = response.trim();
+        if (!cleanPat || !cleanRes) return null;
+
+        for (const entry of state.entries) {
+          if (entry.response.toLowerCase() === cleanRes.toLowerCase()) {
+            if (!entry.patterns.some(p => p.toLowerCase() === cleanPat.toLowerCase())) {
+              entry.patterns.push(cleanPat);
+            }
+            entry.score = Math.min(3.0, entry.score + 0.15);
+            rebuildIdf();
+            saveState();
+            return entry;
+          }
+        }
+
+        const newEntry = {
+          id: state.nextId++,
+          patterns: [cleanPat],
+          response: cleanRes,
+          score: 1.0,
+          uses: 0,
+          pos: 0,
+          neg: 0
+        };
+        state.entries.push(newEntry);
+        rebuildIdf();
+        saveState();
+        return newEntry;
+      }
+
+      function applyFeedback(entryId, positive) {
+        const entry = state.entries.find(e => e.id === entryId);
+        if (!entry) return null;
+        entry.score = Math.max(0.1, Math.min(3.0, entry.score + (positive ? 0.2 : -0.3)));
+        if (positive) entry.pos++;
+        else entry.neg++;
+        saveState();
+        return entry;
+      }
+
+      // ---------- Speech Synthesis (with iOS/Android gesture unlock) ----------
+      let speechUnlocked = false;
+      function unlockSpeechOnce() {
+        if (speechUnlocked || !("speechSynthesis" in window)) return;
+        speechUnlocked = true;
+        try {
+          const u = new SpeechSynthesisUtterance("");
+          u.volume = 0;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+      document.addEventListener("pointerdown", unlockSpeechOnce, { once: true, passive: true });
+
+      function speak(text) {
+        if (!state.ttsEnabled || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.rate = 1.03;
+          utter.pitch = 1.0;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      // ---------- Voice Recognition ----------
+      function initSpeechRecognition() {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          document.getElementById("speechSupportNotice").classList.remove("hidden");
+          return null;
+        }
+        const rec = new SpeechRec();
+        rec.continuous = false;
+        rec.interimResults = true;
+        rec.lang = navigator.language || "en-US";
+
+        rec.onstart = () => {
+          isListening = true;
+          document.getElementById("micBtn").classList.add("mic-pulse", "bg-rose-600");
+          document.getElementById("micBtn").classList.remove("bg-indigo-600");
+          document.getElementById("listeningBanner").classList.remove("hidden");
+          document.getElementById("listeningBanner").classList.add("flex");
+          document.getElementById("interimText").textContent = "Listening for voice command...";
+        };
+
+        rec.onresult = (event) => {
+          let interim = "";
+          let finalTranscript = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const res = event.results[i];
+            if (res.isFinal) finalTranscript += res[0].transcript;
+            else interim += res[0].transcript;
+          }
+          if (interim) {
+            document.getElementById("interimText").textContent = interim;
+          }
+          if (finalTranscript.trim()) {
+            handleUserInput(finalTranscript.trim(), true);
+          }
+        };
+
+        rec.onerror = (event) => {
+          stopListeningUI();
+          if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+            document.getElementById("speechSupportNotice").classList.remove("hidden");
+            showToast("Microphone permission blocked — use text input or quick chips.");
+          } else if (event.error !== "no-speech" && event.error !== "aborted") {
+            showToast("Voice error: " + event.error);
+          }
+        };
+
+        rec.onend = () => {
+          stopListeningUI();
+        };
+
+        return rec;
+      }
+
+      function stopListeningUI() {
+        isListening = false;
+        document.getElementById("micBtn").classList.remove("mic-pulse", "bg-rose-600");
+        document.getElementById("micBtn").classList.add("bg-indigo-600");
+        document.getElementById("listeningBanner").classList.add("hidden");
+        document.getElementById("listeningBanner").classList.remove("flex");
+      }
+
+      // ---------- Query Handling ----------
+      function executeCommandAction(cmd) {
+        if (cmd.action === "reply") {
+          return cmd.reply || "Command executed.";
+        }
+        if (cmd.action === "show_stats") {
+          const avg = state.entries.length
+            ? (state.entries.reduce((s, e) => s + e.score, 0) / state.entries.length).toFixed(2)
+            : "0.00";
+          return `Status report: I have ${state.entries.length} learned knowledge entries, ${state.commands.filter(c => c.enabled).length} active voice commands, and an average confidence score of ${avg}.`;
+        }
+        if (cmd.action === "list_commands") {
+          const active = state.commands.filter(c => c.enabled).map(c => `"${c.trigger}"`);
+          return active.length
+            ? `Your active voice commands are: ${active.join(", ")}.`
+            : "You have no active voice commands yet.";
+        }
+        if (cmd.action === "clear_chat") {
+          chatMessages = [];
+          renderChat();
+          return "Chat cleared and ready for your next command.";
+        }
+        if (cmd.action === "toggle_speech") {
+          state.ttsEnabled = !state.ttsEnabled;
+          saveState();
+          updateTtsUI();
+          return state.ttsEnabled ? "Voice output is now enabled." : "Voice output muted.";
+        }
+        return "Done.";
+      }
+
+      function handleUserInput(rawText, fromVoice = false) {
+        const text = rawText.trim();
+        if (!text) return;
+
+        chatMessages.push({ role: "user", text, fromVoice });
+
+        // 1. Check custom voice commands first
+        const cmd = matchCustomCommand(text);
+        if (cmd) {
+          const reply = executeCommandAction(cmd);
+          chatMessages.push({
+            role: "ai",
+            text: reply,
+            badge: `Voice Command: "${cmd.trigger}"`,
+            entryId: null,
+            query: text
+          });
+          speak(reply);
+          renderChat();
+          renderAll();
+          return;
+        }
+
+        // 2. Query self-learning knowledge base
+        const { entry, confidence } = askKnowledge(text);
+        if (entry) {
+          chatMessages.push({
+            role: "ai",
+            text: entry.response,
+            badge: `${Math.round(confidence * 100)}% match`,
+            entryId: entry.id,
+            query: text,
+            rated: null
+          });
+          speak(entry.response);
+        } else {
+          const msg = `I don't know that yet (${Math.round(confidence * 100)}% best match). Teach me below and I'll remember it!`;
+          chatMessages.push({
+            role: "ai",
+            text: msg,
+            needsTeaching: true,
+            query: text,
+            taught: false
+          });
+          speak("I don't know that yet. Teach me and I'll remember it.");
+        }
+
+        renderChat();
+        renderAll();
+      }
+
+      // ---------- Rendering ----------
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderQuickChips() {
+        const container = document.getElementById("quickChips");
+        const chips = state.commands.filter(c => c.enabled).slice(0, 5).map(c => c.trigger);
+        if (!chips.includes("who are you")) chips.push("who are you");
+        container.innerHTML = chips.map(ch => `
+          <button type="button" data-chip="${escapeHtml(ch)}" class="chip-btn px-2.5 py-1 rounded-full bg-slate-800/90 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-500/50 text-xs text-slate-200 transition shrink-0">
+            "${escapeHtml(ch)}"
+          </button>
+        `).join("");
+      }
+
+      function renderChat() {
+        const feed = document.getElementById("chatFeed");
+        if (!chatMessages.length) {
+          feed.innerHTML = `
+            <div class="text-center py-10 px-4">
+              <p class="text-sm font-medium text-slate-300">Tap the microphone or type to start talking.</p>
+              <p class="text-xs text-slate-500 mt-1">Teach me new answers when I'm unsure, or add custom triggers in the Voice Commands tab.</p>
+            </div>
+          `;
+          return;
+        }
+
+        feed.innerHTML = chatMessages.map((m, idx) => {
+          if (m.role === "user") {
+            return `
+              <div class="flex justify-end">
+                <div class="max-w-[82%] rounded-2xl rounded-br-sm bg-indigo-600 px-3.5 py-2.5 text-sm text-white shadow">
+                  <div class="flex items-center gap-1.5">
+                    ${m.fromVoice ? '<span class="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-indigo-500/70 text-indigo-100">Voice</span>' : ''}
+                    <span>${escapeHtml(m.text)}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          let extraHtml = "";
+          if (m.entryId && !m.rated) {
+            extraHtml = `
+              <div class="mt-2 flex items-center gap-2">
+                <button type="button" data-rate="good" data-idx="${idx}" class="rate-btn px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-emerald-600/30 border border-slate-700 text-[11px] text-slate-300 hover:text-emerald-300 transition">👍 Good</button>
+                <button type="button" data-rate="bad" data-idx="${idx}" class="rate-btn px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-rose-600/30 border border-slate-700 text-[11px] text-slate-300 hover:text-rose-300 transition">👎 Teach better</button>
+              </div>
+            `;
+          } else if (m.rated === "good") {
+            extraHtml = `<p class="mt-1.5 text-[11px] text-emerald-400">✓ Reinforced (+confidence)</p>`;
+          } else if (m.rated === "bad" && !m.taught) {
+            extraHtml = `
+              <form data-teach-idx="${idx}" class="teach-form mt-2.5 flex items-center gap-2">
+                <input type="text" required placeholder="What should I say instead?" class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+                <button type="submit" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white">Save</button>
+              </form>
+            `;
+          } else if (m.needsTeaching && !m.taught) {
+            extraHtml = `
+              <form data-teach-idx="${idx}" class="teach-form mt-2.5 flex items-center gap-2">
+                <input type="text" required placeholder="Type the answer to teach me..." class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+                <button type="submit" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white">Teach</button>
+              </form>
+            `;
+          } else if (m.taught) {
+            extraHtml = `<p class="mt-1.5 text-[11px] text-indigo-300">✓ Learned and saved to memory!</p>`;
+          }
+
+          return `
+            <div class="flex justify-start">
+              <div class="max-w-[85%] rounded-2xl rounded-bl-sm bg-slate-800/90 border border-slate-700/70 px-3.5 py-2.5 text-sm text-slate-100">
+                ${m.badge ? `<span class="inline-block text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-900 text-indigo-300 border border-slate-700 mb-1.5">${escapeHtml(m.badge)}</span>` : ""}
+                <p class="leading-relaxed">${escapeHtml(m.text)}</p>
+                ${extraHtml}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        feed.scrollTop = feed.scrollHeight;
+      }
+
+      function renderCommands() {
+        const list = document.getElementById("commandsList");
+        document.getElementById("cmdCountBadge").textContent = `${state.commands.length} command${state.commands.length === 1 ? "" : "s"}`;
+
+        if (!state.commands.length) {
+          list.innerHTML = `<p class="text-xs text-slate-500">No custom voice commands yet. Add one above!</p>`;
+          return;
+        }
+
+        const actionLabels = {
+          reply: "Custom Reply",
+          show_stats: "Read Learning Stats",
+          clear_chat: "Clear Chat",
+          toggle_speech: "Toggle Voice Output",
+          list_commands: "List Voice Commands"
+        };
+
+        list.innerHTML = state.commands.map(cmd => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm font-medium text-white">"${escapeHtml(cmd.trigger)}"</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">${actionLabels[cmd.action] || cmd.action}</span>
+              </div>
+              ${cmd.reply ? `<p class="text-xs text-slate-400 mt-1 truncate">${escapeHtml(cmd.reply)}</p>` : ""}
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-toggle-cmd="${cmd.id}" class="px-2.5 py-1 rounded-lg text-xs font-medium border ${cmd.enabled ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30" : "bg-slate-800 text-slate-400 border-slate-700"}">
+                ${cmd.enabled ? "Enabled" : "Paused"}
+              </button>
+              <button type="button" data-del-cmd="${cmd.id}" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-rose-900/70 text-slate-300 hover:text-rose-200 transition">Delete</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function renderMemory() {
+        const filter = (document.getElementById("memorySearch").value || "").toLowerCase().trim();
+        const totalUses = state.entries.reduce((s, e) => s + e.uses, 0);
+        const avgScore = state.entries.length
+          ? (state.entries.reduce((s, e) => s + e.score, 0) / state.entries.length).toFixed(2)
+          : "0.00";
+
+        document.getElementById("statEntries").textContent = state.entries.length;
+        document.getElementById("statCommands").textContent = state.commands.filter(c => c.enabled).length;
+        document.getElementById("statUses").textContent = totalUses;
+        document.getElementById("statScore").textContent = avgScore;
+
+        const filtered = state.entries.filter(e =>
+          !filter ||
+          e.response.toLowerCase().includes(filter) ||
+          e.patterns.some(p => p.toLowerCase().includes(filter))
+        );
+
+        const list = document.getElementById("memoryList");
+        if (!filtered.length) {
+          list.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No matching knowledge entries found.</p>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map(e => `
+          <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-mono text-slate-400">#${e.id}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-amber-300">Score ${e.score.toFixed(2)}</span>
+                <span class="text-[11px] text-slate-400">${e.uses} uses</span>
+              </div>
+              <p class="text-sm text-white mt-1">${escapeHtml(e.response)}</p>
+              <p class="text-xs text-slate-400 mt-1">Triggers: ${e.patterns.map(p => `"${escapeHtml(p)}"`).join(", ")}</p>
+            </div>
+            <button type="button" data-del-entry="${e.id}" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-900/70 text-xs text-slate-300 hover:text-rose-200 transition shrink-0">Forget</button>
+          </div>
+        `).join("");
+      }
+
+      function updateTtsUI() {
+        document.getElementById("ttsIconOn").classList.toggle("hidden", !state.ttsEnabled);
+        document.getElementById("ttsIconOff").classList.toggle("hidden", state.ttsEnabled);
+      }
+
+      function renderAll() {
+        renderQuickChips();
+        renderCommands();
+        renderMemory();
+        updateTtsUI();
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.remove("hidden");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.add("hidden"), 3000);
+      }
+
+      // ---------- Event Listeners ----------
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach(b => {
+            const active = b.dataset.tab === target;
+            b.classList.toggle("bg-indigo-600", active);
+            b.classList.toggle("text-white", active);
+            b.classList.toggle("text-slate-300", !active);
+          });
+          ["chat", "commands", "memory"].forEach(v => {
+            const el = document.getElementById("view-" + v);
+            el.classList.toggle("hidden", v !== target);
+            if (v === target) el.classList.add("flex");
+            else el.classList.remove("flex");
+          });
+        });
+      });
+
+      document.getElementById("toggleTtsBtn").addEventListener("click", () => {
+        state.ttsEnabled = !state.ttsEnabled;
+        saveState();
+        updateTtsUI();
+        if (!state.ttsEnabled && "speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        showToast(state.ttsEnabled ? "Voice responses enabled" : "Voice responses muted");
+      });
+
+      document.getElementById("chatForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("chatInput");
+        const val = input.value;
+        input.value = "";
+        handleUserInput(val, false);
+      });
+
+      document.getElementById("quickChips").addEventListener("click", (e) => {
+        const btn = e.target.closest(".chip-btn");
+        if (!btn) return;
+        handleUserInput(btn.dataset.chip, true);
+      });
+
+      document.getElementById("chatFeed").addEventListener("click", (e) => {
+        const rateBtn = e.target.closest(".rate-btn");
+        if (!rateBtn) return;
+        const idx = Number(rateBtn.dataset.idx);
+        const msg = chatMessages[idx];
+        if (!msg || !msg.entryId) return;
+
+        const isGood = rateBtn.dataset.rate === "good";
+        applyFeedback(msg.entryId, isGood);
+        msg.rated = isGood ? "good" : "bad";
+        renderChat();
+        renderMemory();
+        showToast(isGood ? "Confidence boosted!" : "Noted — teach me a better answer.");
+      });
+
+      document.getElementById("chatFeed").addEventListener("submit", (e) => {
+        const form = e.target.closest(".teach-form");
+        if (!form) return;
+        e.preventDefault();
+        const idx = Number(form.dataset.teachIdx);
+        const msg = chatMessages[idx];
+        const answer = form.querySelector("input").value.trim();
+        if (!msg || !answer) return;
+
+        learnPair(msg.query, answer);
+        msg.taught = true;
+        renderChat();
+        renderMemory();
+        speak("Got it. I'll remember that.");
+        showToast("Learned new response!");
+      });
+
+      document.getElementById("micBtn").addEventListener("click", () => {
+        if (!recognition) recognition = initSpeechRecognition();
+        if (!recognition) return;
+        if (isListening) {
+          recognition.stop();
+        } else {
+          try {
+            recognition.start();
+          } catch (err) {
+            showToast("Could not start microphone.");
+          }
+        }
+      });
+
+      document.getElementById("stopListenBtn").addEventListener("click", () => {
+        if (recognition && isListening) recognition.stop();
+      });
+
+      document.getElementById("cmdAction").addEventListener("change", (e) => {
+        const wrap = document.getElementById("cmdReplyWrap");
+        wrap.classList.toggle("opacity-40", e.target.value !== "reply");
+      });
+
+      document.getElementById("commandForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const trigger = document.getElementById("cmdTrigger").value.trim();
+        const action = document.getElementById("cmdAction").value;
+        const reply = document.getElementById("cmdReply").value.trim();
+        if (!trigger) return;
+        if (action === "reply" && !reply) {
+          showToast("Enter a spoken response for custom reply commands.");
+          return;
+        }
+        state.commands.unshift({
+          id: state.nextCmdId++,
+          trigger,
+          action,
+          reply: action === "reply" ? reply : "",
+          enabled: true
+        });
+        saveState();
+        document.getElementById("cmdTrigger").value = "";
+        document.getElementById("cmdReply").value = "";
+        renderAll();
+        showToast(`Added voice command "${trigger}"`);
+      });
+
+      document.getElementById("commandsList").addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest("[data-toggle-cmd]");
+        if (toggleBtn) {
+          const id = Number(toggleBtn.dataset.toggleCmd);
+          const cmd = state.commands.find(c => c.id === id);
+          if (cmd) {
+            cmd.enabled = !cmd.enabled;
+            saveState();
+            renderAll();
+          }
+          return;
+        }
+        const delBtn = e.target.closest("[data-del-cmd]");
+        if (delBtn) {
+          const id = Number(delBtn.dataset.delCmd);
+          state.commands = state.commands.filter(c => c.id !== id);
+          saveState();
+          renderAll();
+          showToast("Voice command deleted.");
+        }
+      });
+
+      document.getElementById("memoryList").addEventListener("click", (e) => {
+        const delBtn = e.target.closest("[data-del-entry]");
+        if (!delBtn) return;
+        const id = Number(delBtn.dataset.delEntry);
+        state.entries = state.entries.filter(en => en.id !== id);
+        rebuildIdf();
+        saveState();
+        renderAll();
+        showToast("Entry forgotten.");
+      });
+
+      document.getElementById("memorySearch").addEventListener("input", renderMemory);
+
+      const slider = document.getElementById("thresholdSlider");
+      slider.value = Math.round(state.threshold * 100);
+      document.getElementById("thresholdVal").textContent = slider.value + "%";
+      slider.addEventListener("input", () => {
+        state.threshold = Number(slider.value) / 100;
+        document.getElementById("thresholdVal").textContent = slider.value + "%";
+        saveState();
+      });
+
+      document.getElementById("exportBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "echomind_memory.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("importInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!Array.isArray(parsed.entries) || !Array.isArray(parsed.commands)) {
+              showToast("Invalid memory file format.");
+              return;
+            }
+            state = { ...DEFAULT_STATE, ...parsed };
+            rebuildIdf();
+            saveState();
+            renderAll();
+            showToast("Memory imported!");
+          } catch (err) {
+            showToast("Could not parse JSON file.");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        const modal = document.getElementById("confirmModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      });
+
+      document.getElementById("modalCancel").addEventListener("click", () => {
+        const modal = document.getElementById("confirmModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+
+      document.getElementById("modalConfirm").addEventListener("click", () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        chatMessages = [];
+        rebuildIdf();
+        saveState();
+        renderChat();
+        renderAll();
+        const modal = document.getElementById("confirmModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        showToast("Memory reset to defaults.");
+      });
+
+      // PWA Install & Service Worker
+      let deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById("nativeInstallWrap").classList.remove("hidden");
+      });
+      document.getElementById("installAppBtn").addEventListener("click", () => {
+        const modal = document.getElementById("installModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      });
+      document.getElementById("closeInstallModal").addEventListener("click", () => {
+        const modal = document.getElementById("installModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+      document.getElementById("nativeInstallBtn").addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        document.getElementById("nativeInstallWrap").classList.add("hidden");
+        document.getElementById("closeInstallModal").click();
+      });
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      // Init
+      rebuildIdf();
+      renderChat();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
