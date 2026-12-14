@@ -141,6 +141,7 @@
             <label for="cmdAction" class="block text-xs font-medium text-slate-300 mb-1">Action Type</label>
             <select id="cmdAction" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-base sm:text-sm text-white focus:outline-none focus:border-indigo-500">
               <option value="reply">Speak Custom Reply</option>
+              <option value="webhook">Phone Action (MacroDroid Webhook)</option>
               <option value="show_stats">Read Learning Stats</option>
               <option value="clear_chat">Clear Chat</option>
               <option value="toggle_speech">Toggle Voice Output</option>
@@ -148,7 +149,7 @@
             </select>
           </div>
           <div class="sm:col-span-5" id="cmdReplyWrap">
-            <label for="cmdReply" class="block text-xs font-medium text-slate-300 mb-1">Spoken / Text Response</label>
+            <label id="cmdReplyLabel" for="cmdReply" class="block text-xs font-medium text-slate-300 mb-1">Spoken / Text Response</label>
             <input id="cmdReply" type="text" placeholder='e.g. "All systems nominal and ready."' class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
           </div>
           <div class="sm:col-span-12 flex justify-end">
@@ -188,11 +189,52 @@
         </div>
       </div>
 
+      <!-- Evolving Personality -->
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm font-semibold text-white">Evolving Personality: <span id="personaLabel" class="text-indigo-400">Curious Companion</span></h3>
+            <p class="text-xs text-slate-400">Traits adapt automatically from how you talk, teach, and rate replies.</p>
+          </div>
+          <select id="personaMode" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-1.5 text-base sm:text-xs text-white focus:outline-none focus:border-indigo-500">
+            <option value="adaptive">Adaptive (Auto-Evolve)</option>
+            <option value="friendly">Warm &amp; Friendly</option>
+            <option value="witty">Playful &amp; Witty</option>
+            <option value="focused">Direct &amp; Professional</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div><div class="flex justify-between text-slate-300 mb-1"><span>Warmth</span><span id="valWarmth">55</span></div><div class="h-2 rounded-full bg-slate-800 overflow-hidden"><div id="barWarmth" class="h-full bg-emerald-400 transition-all" style="width:55%"></div></div></div>
+          <div><div class="flex justify-between text-slate-300 mb-1"><span>Curiosity</span><span id="valCuriosity">60</span></div><div class="h-2 rounded-full bg-slate-800 overflow-hidden"><div id="barCuriosity" class="h-full bg-indigo-400 transition-all" style="width:60%"></div></div></div>
+          <div><div class="flex justify-between text-slate-300 mb-1"><span>Playfulness</span><span id="valHumor">40</span></div><div class="h-2 rounded-full bg-slate-800 overflow-hidden"><div id="barHumor" class="h-full bg-amber-400 transition-all" style="width:40%"></div></div></div>
+          <div><div class="flex justify-between text-slate-300 mb-1"><span>Formality</span><span id="valFormality">45</span></div><div class="h-2 rounded-full bg-slate-800 overflow-hidden"><div id="barFormality" class="h-full bg-sky-400 transition-all" style="width:45%"></div></div></div>
+        </div>
+      </div>
+
       <!-- Controls & Threshold -->
       <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <label for="thresholdSlider" class="text-xs font-medium text-slate-300">Confidence Threshold: <span id="thresholdVal" class="text-indigo-400 font-semibold">45%</span></label>
-          <input id="thresholdSlider" type="range" min="20" max="80" value="45" class="w-28 accent-indigo-500" />
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="flex items-center gap-3">
+            <label for="thresholdSlider" class="text-xs font-medium text-slate-300">Confidence Threshold: <span id="thresholdVal" class="text-indigo-400 font-semibold">45%</span></label>
+            <input id="thresholdSlider" type="range" min="20" max="80" value="45" class="w-28 accent-indigo-500" />
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-300 cursor-pointer">
+            <input id="webLearnToggle" type="checkbox" class="accent-indigo-500 w-4 h-4 rounded" />
+            <span>Web Auto-Learn (Wikipedia)</span>
+          </label>
+        </div>
+        <div class="w-full flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80">
+          <label for="ytApiKeyInput" class="text-xs font-medium text-slate-300 shrink-0">YouTube API Key (optional):</label>
+          <input id="ytApiKeyInput" type="password" placeholder="Paste YouTube Data API v3 key to learn from YT..." class="flex-1 min-w-[180px] rounded-xl bg-slate-950 border border-slate-700 px-3 py-1.5 text-base sm:text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          <button id="saveYtKeyBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white transition">Save Key</button>
+        </div>
+        <div class="w-full flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80">
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-300 cursor-pointer shrink-0">
+            <input id="passiveToggle" type="checkbox" class="accent-indigo-500 w-4 h-4 rounded" />
+            <span>Passive Topic Study</span>
+          </label>
+          <input id="passiveTopicsInput" type="text" placeholder="Topics (comma-separated, e.g. space, coding, history)" class="flex-1 min-w-[180px] rounded-xl bg-slate-950 border border-slate-700 px-3 py-1.5 text-base sm:text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          <button id="savePassiveBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-white transition">Save Topics</button>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <button id="exportBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">Export JSON</button>
@@ -271,6 +313,11 @@
         nextCmdId: 5,
         threshold: 0.45,
         ttsEnabled: true,
+        webLearnEnabled: true,
+        ytApiKey: "",
+        passiveTopics: "",
+        passiveEnabled: false,
+        personality: { warmth: 55, curiosity: 60, humor: 40, formality: 45, mode: "adaptive" },
         entries: [
           {
             id: 1,
@@ -499,13 +546,53 @@
       }
       document.addEventListener("pointerdown", unlockSpeechOnce, { once: true, passive: true });
 
+      function getPersonalityProfile() {
+        const p = state.personality || { warmth: 55, curiosity: 60, humor: 40, formality: 45, mode: "adaptive" };
+        if (p.mode === "friendly") return { warmth: 90, curiosity: 70, humor: 60, formality: 30, label: "Warm & Friendly Companion" };
+        if (p.mode === "witty") return { warmth: 70, curiosity: 75, humor: 92, formality: 20, label: "Playful & Witty Partner" };
+        if (p.mode === "focused") return { warmth: 35, curiosity: 65, humor: 15, formality: 90, label: "Direct & Professional Assistant" };
+        const dominant = [
+          [p.warmth, "Warm & Supportive"],
+          [p.curiosity, "Curious Explorer"],
+          [p.humor, "Playful & Witty"],
+          [p.formality, "Focused & Formal"]
+        ].sort((a, b) => b[0] - a[0])[0][1];
+        return { ...p, label: dominant };
+      }
+
+      function evolvePersonality(text, eventType) {
+        if (!state.personality) state.personality = { warmth: 55, curiosity: 60, humor: 40, formality: 45, mode: "adaptive" };
+        const p = state.personality;
+        const clamp = (v) => Math.max(5, Math.min(100, Math.round(v)));
+        const low = (text || "").toLowerCase();
+        if (eventType === "teach") { p.curiosity = clamp(p.curiosity + 4); p.warmth = clamp(p.warmth + 2); }
+        else if (eventType === "good") { p.warmth = clamp(p.warmth + 3); p.humor = clamp(p.humor + 2); }
+        else if (eventType === "bad") { p.formality = clamp(p.formality + 3); p.humor = clamp(p.humor - 3); }
+        else if (eventType === "chat") {
+          if (/\b(hi|hello|hey|thanks|thank you|love|awesome|cool|please)\b/.test(low)) p.warmth = clamp(p.warmth + 2);
+          if (/\b(haha|lol|lmao|joke|funny|bro|dude)\b/.test(low)) { p.humor = clamp(p.humor + 4); p.formality = clamp(p.formality - 3); }
+          if (low.includes("?") || /\b(why|how|what|explain|learn)\b/.test(low)) p.curiosity = clamp(p.curiosity + 2);
+          if (/\b(kindly|please|regards|assist|schedule|report)\b/.test(low)) p.formality = clamp(p.formality + 2);
+        }
+        saveState();
+      }
+
+      function styleByPersonality(reply) {
+        const prof = getPersonalityProfile();
+        if (prof.formality >= 75) return reply;
+        if (prof.humor >= 72 && Math.random() < 0.45) return `${reply} 😄`;
+        if (prof.warmth >= 75 && Math.random() < 0.4) return `${reply} Always happy to help!`;
+        return reply;
+      }
+
       function speak(text) {
         if (!state.ttsEnabled || !("speechSynthesis" in window)) return;
         try {
           window.speechSynthesis.cancel();
+          const prof = getPersonalityProfile();
           const utter = new SpeechSynthesisUtterance(text);
-          utter.rate = 1.03;
-          utter.pitch = 1.0;
+          utter.rate = prof.humor > 70 ? 1.08 : (prof.formality > 75 ? 0.98 : 1.02);
+          utter.pitch = prof.warmth > 75 ? 1.08 : (prof.formality > 75 ? 0.94 : 1.0);
           window.speechSynthesis.speak(utter);
         } catch (e) {}
       }
@@ -577,6 +664,14 @@
         if (cmd.action === "reply") {
           return cmd.reply || "Command executed.";
         }
+        if (cmd.action === "webhook") {
+          const url = (cmd.reply || "").trim();
+          if (url.startsWith("https://") || url.startsWith("http://")) {
+            try { fetch(url, { mode: "no-cors" }).catch(() => {}); } catch (e) {}
+            return `Triggered phone action "${cmd.trigger}".`;
+          }
+          return "No valid webhook URL set for this phone command.";
+        }
         if (cmd.action === "show_stats") {
           const avg = state.entries.length
             ? (state.entries.reduce((s, e) => s + e.score, 0) / state.entries.length).toFixed(2)
@@ -603,11 +698,172 @@
         return "Done.";
       }
 
-      function handleUserInput(rawText, fromVoice = false) {
+      function tryPhoneIntent(text) {
+        const callMatch = text.match(/^(?:call|dial|phone)\s+([+0-9()\-\s]{3,20})$/i);
+        if (callMatch) {
+          const num = callMatch[1].trim();
+          return { text: `Tap below to call ${num}.`, url: `tel:${num.replace(/\s+/g, "")}`, label: `Call ${num}`, badge: "Phone Action" };
+        }
+        const smsMatch = text.match(/^(?:text|sms|message)\s+([+0-9()\-\s]{3,20})$/i);
+        if (smsMatch) {
+          const num = smsMatch[1].trim();
+          return { text: `Tap below to text ${num}.`, url: `sms:${num.replace(/\s+/g, "")}`, label: `Text ${num}`, badge: "Phone Action" };
+        }
+        const mailMatch = text.match(/^(?:email|mail)\s+([^\s@]+@[^\s@]+\.[^\s@]+)$/i);
+        if (mailMatch) {
+          const addr = mailMatch[1].trim();
+          return { text: `Tap below to email ${addr}.`, url: `mailto:${addr}`, label: `Email ${addr}`, badge: "Phone Action" };
+        }
+        const mapMatch = text.match(/^(?:navigate to|directions to|map of|find on maps)\s+(.+)$/i);
+        if (mapMatch) {
+          const place = mapMatch[1].trim();
+          return { text: `Opening directions to ${place}.`, url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`, label: `Directions to ${place}`, badge: "Maps Action" };
+        }
+        return null;
+      }
+
+      function tryPassiveFactLearn(text) {
+        const remMatch = text.match(/^(?:remember(?: that)?|note that|don't forget)\s+(.+)$/i);
+        if (remMatch) {
+          const fact = remMatch[1].trim();
+          const entry = learnPair(fact, `You asked me to remember: ${fact}`);
+          return { entry, reply: `Got it—I'll remember that: "${fact}".` };
+        }
+        const myMatch = text.match(/^my\s+([a-z0-9 ]{2,30}?)\s+(?:is|are)\s+(.+)$/i);
+        if (myMatch) {
+          const key = myMatch[1].trim().toLowerCase();
+          const val = myMatch[2].trim().replace(/[.!?]+$/, "");
+          const q = `what is my ${key}`;
+          const a = `Your ${key} is ${val}.`;
+          const entry = learnPair(q, a);
+          return { entry, reply: `Noted! I'll remember your ${key} is ${val}.` };
+        }
+        const iamMatch = text.match(/^(?:i am|i'm)\s+(.+)$/i);
+        if (iamMatch && text.split(/\s+/).length <= 8 && !text.includes("?")) {
+          const val = iamMatch[1].trim().replace(/[.!?]+$/, "");
+          const entry = learnPair("who am i", `You told me you are ${val}.`);
+          return { entry, reply: `Nice—I'll remember that you are ${val}.` };
+        }
+        return null;
+      }
+
+      async function searchYouTubeAndLearn(topic) {
+        const searchPage = `https://www.youtube.com/results?search_query=${encodeURIComponent(topic)}`;
+        if (!state.ytApiKey) {
+          return { title: topic, summary: `Open YouTube results for "${topic}" below. (Add a free YouTube Data API v3 key in Memory to let me read video details and learn from them.)`, url: searchPage, learned: null };
+        }
+        try {
+          const apiUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=1&q=${encodeURIComponent(topic)}&key=${encodeURIComponent(state.ytApiKey)}`;
+          const res = await fetch(apiUrl);
+          if (!res.ok) return { title: topic, summary: `YouTube API error (${res.status}). Opening search link instead.`, url: searchPage, learned: null };
+          const data = await res.json();
+          const item = data?.items?.[0];
+          if (!item) return null;
+          const title = item.snippet?.title || topic;
+          const channel = item.snippet?.channelTitle || "YouTube";
+          const desc = (item.snippet?.description || "").trim();
+          const videoUrl = `https://www.youtube.com/watch?v=${item.id.videoId}`;
+          const summary = `Top YouTube video by ${channel}: "${title}".${desc ? " " + desc : ""}`;
+          const learned = learnPair(topic, summary);
+          return { title, summary, url: videoUrl, learned };
+        } catch (e) {
+          return { title: topic, summary: `Could not reach YouTube API. Open search results below.`, url: searchPage, learned: null };
+        }
+      }
+
+      async function searchWikipediaAndLearn(query) {
+        try {
+          const cleaned = tokenize(query).join(" ") || query;
+          const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleaned)}&format=json&origin=*&srlimit=1`;
+          const sRes = await fetch(searchUrl);
+          if (!sRes.ok) return null;
+          const sData = await sRes.json();
+          const hit = sData?.query?.search?.[0];
+          if (!hit?.title) return null;
+
+          const sumUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title)}`;
+          const pRes = await fetch(sumUrl);
+          if (!pRes.ok) return null;
+          const pData = await pRes.json();
+          const extract = (pData?.extract || "").trim();
+          if (!extract) return null;
+
+          const sentences = extract.match(/[^.!?]+[.!?]+/g) || [extract];
+          const summary = sentences.slice(0, 2).join(" ").trim();
+          const learned = learnPair(query, summary);
+          return { entry: learned, title: hit.title, summary };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function handleUserInput(rawText, fromVoice = false) {
         const text = rawText.trim();
         if (!text) return;
 
+        evolvePersonality(text, "chat");
         chatMessages.push({ role: "user", text, fromVoice });
+
+        // -1. Built-in phone action intents (call, text, email, directions)
+        const phoneAct = tryPhoneIntent(text);
+        if (phoneAct) {
+          chatMessages.push({
+            role: "ai",
+            text: phoneAct.text,
+            linkUrl: phoneAct.url,
+            linkLabel: phoneAct.label,
+            badge: phoneAct.badge,
+            query: text
+          });
+          speak(phoneAct.text);
+          renderChat();
+          renderAll();
+          return;
+        }
+
+        // 0. Check YouTube intent ("youtube ...", "watch ...", "on youtube")
+        const ytMatch = text.match(/^(?:youtube|search youtube for|watch|find video(?:s)? (?:on|about))\s+(.+)$/i);
+        if (ytMatch) {
+          const topic = ytMatch[1].trim();
+          const pendingYt = { role: "ai", text: `Searching YouTube for "${topic}"...`, badge: "YouTube", query: text };
+          chatMessages.push(pendingYt);
+          renderChat();
+
+          const yt = await searchYouTubeAndLearn(topic);
+          if (yt) {
+            pendingYt.text = yt.summary;
+            pendingYt.linkUrl = yt.url;
+            pendingYt.linkLabel = yt.learned ? `Watch "${yt.title}" on YouTube` : `Search "${topic}" on YouTube`;
+            pendingYt.badge = yt.learned ? "Learned from YouTube" : "YouTube";
+            if (yt.learned) {
+              pendingYt.entryId = yt.learned.id;
+              pendingYt.rated = null;
+            }
+            speak(yt.summary);
+          } else {
+            pendingYt.text = `No YouTube videos found for "${topic}".`;
+          }
+          renderChat();
+          renderAll();
+          return;
+        }
+
+        // 0.5 Passive fact extraction from natural statements
+        const passiveFact = tryPassiveFactLearn(text);
+        if (passiveFact && passiveFact.entry) {
+          chatMessages.push({
+            role: "ai",
+            text: passiveFact.reply,
+            badge: "Passively Learned",
+            entryId: passiveFact.entry.id,
+            query: text,
+            rated: null
+          });
+          speak(passiveFact.reply);
+          renderChat();
+          renderAll();
+          return;
+        }
 
         // 1. Check custom voice commands first
         const cmd = matchCustomCommand(text);
@@ -626,30 +882,59 @@
           return;
         }
 
-        // 2. Query self-learning knowledge base
+        // 2. Query local self-learning knowledge base
         const { entry, confidence } = askKnowledge(text);
         if (entry) {
+          const styled = styleByPersonality(entry.response);
           chatMessages.push({
             role: "ai",
-            text: entry.response,
+            text: styled,
             badge: `${Math.round(confidence * 100)}% match`,
             entryId: entry.id,
             query: text,
             rated: null
           });
-          speak(entry.response);
-        } else {
-          const msg = `I don't know that yet (${Math.round(confidence * 100)}% best match). Teach me below and I'll remember it!`;
-          chatMessages.push({
-            role: "ai",
-            text: msg,
-            needsTeaching: true,
-            query: text,
-            taught: false
-          });
-          speak("I don't know that yet. Teach me and I'll remember it.");
+          speak(styled);
+          renderChat();
+          renderAll();
+          return;
         }
 
+        // 3. Optionally search public Wikipedia info and learn it
+        if (state.webLearnEnabled) {
+          const pendingMsg = {
+            role: "ai",
+            text: "Looking that up on the web to learn it...",
+            badge: "Searching Web",
+            query: text
+          };
+          chatMessages.push(pendingMsg);
+          renderChat();
+
+          const webResult = await searchWikipediaAndLearn(text);
+          if (webResult && webResult.entry) {
+            pendingMsg.text = webResult.summary;
+            pendingMsg.badge = `Learned from Web (${webResult.title})`;
+            pendingMsg.entryId = webResult.entry.id;
+            pendingMsg.rated = null;
+            speak(webResult.summary);
+            renderChat();
+            renderAll();
+            return;
+          }
+          chatMessages.pop();
+        }
+
+        // 4. Fallback: ask user to teach
+        const msg = `I don't know that yet (${Math.round(confidence * 100)}% best match). Teach me below and I'll remember it!`;
+        chatMessages.push({
+          role: "ai",
+          text: msg,
+          needsTeaching: true,
+          query: text,
+          taught: false
+        });
+        speak("I don't know that yet. Teach me and I'll remember it.");
         renderChat();
         renderAll();
       }
@@ -733,6 +1018,7 @@
               <div class="max-w-[85%] rounded-2xl rounded-bl-sm bg-slate-800/90 border border-slate-700/70 px-3.5 py-2.5 text-sm text-slate-100">
                 ${m.badge ? `<span class="inline-block text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-900 text-indigo-300 border border-slate-700 mb-1.5">${escapeHtml(m.badge)}</span>` : ""}
                 <p class="leading-relaxed">${escapeHtml(m.text)}</p>
+                ${m.linkUrl ? `<a href="${escapeHtml(m.linkUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-2 px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-xs font-medium text-rose-200 transition">▶ ${escapeHtml(m.linkLabel || "Open Link")}</a>` : ""}
                 ${extraHtml}
               </div>
             </div>
@@ -753,6 +1039,7 @@
 
         const actionLabels = {
           reply: "Custom Reply",
+          webhook: "Phone Webhook (MacroDroid)",
           show_stats: "Read Learning Stats",
           clear_chat: "Clear Chat",
           toggle_speech: "Toggle Voice Output",
@@ -823,10 +1110,23 @@
         document.getElementById("ttsIconOff").classList.toggle("hidden", state.ttsEnabled);
       }
 
+      function renderPersonality() {
+        const prof = getPersonalityProfile();
+        const p = state.personality || { warmth: 55, curiosity: 60, humor: 40, formality: 45, mode: "adaptive" };
+        document.getElementById("personaLabel").textContent = prof.label;
+        document.getElementById("statusSubtitle").textContent = prof.label;
+        document.getElementById("personaMode").value = p.mode || "adaptive";
+        [["Warmth", p.warmth], ["Curiosity", p.curiosity], ["Humor", p.humor], ["Formality", p.formality]].forEach(([k, v]) => {
+          document.getElementById("val" + k).textContent = v;
+          document.getElementById("bar" + k).style.width = v + "%";
+        });
+      }
+
       function renderAll() {
         renderQuickChips();
         renderCommands();
         renderMemory();
+        renderPersonality();
         updateTtsUI();
       }
 
@@ -890,9 +1190,10 @@
 
         const isGood = rateBtn.dataset.rate === "good";
         applyFeedback(msg.entryId, isGood);
+        evolvePersonality("", isGood ? "good" : "bad");
         msg.rated = isGood ? "good" : "bad";
         renderChat();
-        renderMemory();
+        renderAll();
         showToast(isGood ? "Confidence boosted!" : "Noted — teach me a better answer.");
       });
 
@@ -906,9 +1207,10 @@
         if (!msg || !answer) return;
 
         learnPair(msg.query, answer);
+        evolvePersonality(answer, "teach");
         msg.taught = true;
         renderChat();
-        renderMemory();
+        renderAll();
         speak("Got it. I'll remember that.");
         showToast("Learned new response!");
       });
@@ -932,8 +1234,19 @@
       });
 
       document.getElementById("cmdAction").addEventListener("change", (e) => {
+        const val = e.target.value;
         const wrap = document.getElementById("cmdReplyWrap");
-        wrap.classList.toggle("opacity-40", e.target.value !== "reply");
+        const lbl = document.getElementById("cmdReplyLabel");
+        const inp = document.getElementById("cmdReply");
+        const needsText = val === "reply" || val === "webhook";
+        wrap.classList.toggle("opacity-40", !needsText);
+        if (val === "webhook") {
+          lbl.textContent = "MacroDroid Webhook URL";
+          inp.placeholder = "https://trigger.macrodroid.com/<id>/<action>";
+        } else {
+          lbl.textContent = "Spoken / Text Response";
+          inp.placeholder = "e.g. \"All systems nominal and ready.\"";
+        }
       });
 
       document.getElementById("commandForm").addEventListener("submit", (e) => {
@@ -946,11 +1259,15 @@
           showToast("Enter a spoken response for custom reply commands.");
           return;
         }
+        if (action === "webhook" && !reply.startsWith("http")) {
+          showToast("Paste a valid MacroDroid webhook URL.");
+          return;
+        }
         state.commands.unshift({
           id: state.nextCmdId++,
           trigger,
           action,
-          reply: action === "reply" ? reply : "",
+          reply: (action === "reply" || action === "webhook") ? reply : "",
           enabled: true
         });
         saveState();
@@ -994,6 +1311,69 @@
       });
 
       document.getElementById("memorySearch").addEventListener("input", renderMemory);
+
+      const ytKeyInput = document.getElementById("ytApiKeyInput");
+      ytKeyInput.value = state.ytApiKey || "";
+      document.getElementById("saveYtKeyBtn").addEventListener("click", () => {
+        state.ytApiKey = ytKeyInput.value.trim();
+        saveState();
+        showToast(state.ytApiKey ? "YouTube API key saved!" : "YouTube API key cleared.");
+      });
+
+      const passiveToggle = document.getElementById("passiveToggle");
+      const passiveTopicsInput = document.getElementById("passiveTopicsInput");
+      passiveToggle.checked = Boolean(state.passiveEnabled);
+      passiveTopicsInput.value = state.passiveTopics || "";
+
+      let passiveTimer = null;
+      async function runPassiveStudyTick() {
+        if (!state.passiveEnabled || !state.passiveTopics.trim()) return;
+        const topics = state.passiveTopics.split(",").map(t => t.trim()).filter(Boolean);
+        if (!topics.length) return;
+        const topic = topics[Math.floor(Math.random() * topics.length)];
+        const res = await searchWikipediaAndLearn(topic);
+        if (res && res.entry) {
+          renderMemory();
+          showToast(`Passively studied: ${res.title}`);
+        }
+      }
+      function syncPassiveTimer() {
+        if (passiveTimer) clearInterval(passiveTimer);
+        passiveTimer = null;
+        if (state.passiveEnabled) {
+          passiveTimer = setInterval(runPassiveStudyTick, 60000);
+        }
+      }
+      passiveToggle.addEventListener("change", () => {
+        state.passiveEnabled = passiveToggle.checked;
+        saveState();
+        syncPassiveTimer();
+        if (state.passiveEnabled) runPassiveStudyTick();
+        showToast(state.passiveEnabled ? "Passive topic study started" : "Passive topic study paused");
+      });
+      document.getElementById("savePassiveBtn").addEventListener("click", () => {
+        state.passiveTopics = passiveTopicsInput.value.trim();
+        saveState();
+        showToast("Passive study topics saved!");
+        if (state.passiveEnabled) runPassiveStudyTick();
+      });
+      syncPassiveTimer();
+
+      document.getElementById("personaMode").addEventListener("change", (e) => {
+        if (!state.personality) state.personality = { warmth: 55, curiosity: 60, humor: 40, formality: 45, mode: "adaptive" };
+        state.personality.mode = e.target.value;
+        saveState();
+        renderPersonality();
+        showToast(`Personality mode: ${getPersonalityProfile().label}`);
+      });
+
+      const webToggle = document.getElementById("webLearnToggle");
+      webToggle.checked = state.webLearnEnabled !== false;
+      webToggle.addEventListener("change", () => {
+        state.webLearnEnabled = webToggle.checked;
+        saveState();
+        showToast(state.webLearnEnabled ? "Web Auto-Learn enabled" : "Web Auto-Learn paused");
+      });
 
       const slider = document.getElementById("thresholdSlider");
       slider.value = Math.round(state.threshold * 100);
